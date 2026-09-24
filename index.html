@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Recipe Cost Calculator for Home Bakers | OvenLedger</title>
+  <meta name="description" content="Cost a baking recipe from package prices, then see labor, packaging, overhead, fees and a clear price for your target margin. Free and private in your browser.">
+  <link rel="canonical" href="https://thisbejim.github.io/recipe-cost-calculator/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recipe Cost Calculator for Home Bakers | OvenLedger">
+  <meta property="og:description" content="Know what each batch really costs, then price it with your own margin. Private, free and saved in your browser.">
+  <meta property="og:url" content="https://thisbejim.github.io/recipe-cost-calculator/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OvenLedger Recipe Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern web browser",
+    "url": "https://thisbejim.github.io/recipe-cost-calculator/",
+    "description": "A local recipe costing and price calculator for home bakers."
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#recipe-editor">Skip to recipe calculator</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="OvenLedger home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 21.5 16 6l10 15.5H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 19h11M13 14.5h6M16 6v-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2" fill="currentColor"/></svg>
+      </span>
+      <span>ovenledger<span class="brand-dot">.</span></span>
+    </a>
+    <a class="header-link" href="#how-it-works">How it works <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> For home bakers & small-batch makers</p>
+        <h1 id="page-title">Price your recipe<br><em>with the full cost in view.</em></h1>
+        <p class="intro-text">Ingredients are only part of a batch. Add your time, packaging and overhead to see a real cost per item and a price that matches the margin you choose.</p>
+        <div class="trust-row" aria-label="Privacy and access">
+          <span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5 16 5v4.4c0 3.7-2.5 6.4-6 8.1-3.5-1.7-6-4.4-6-8.1V5l6-2.5Z"/><path d="m7.2 9.8 1.8 1.8 3.8-4"/></svg>Private on this device</span>
+          <span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14M5 5l10 10M15 5 5 15"/></svg>No account or ads</span>
+          <span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4.5h12v11H4zM7 2.5v4M13 2.5v4M4 8h12"/></svg>Save recipes locally</span>
+        </div>
+      </div>
+      <div class="intro-note" aria-label="Example result">
+        <div class="note-top"><span class="note-icon" aria-hidden="true">✳</span><span>One batch, fully costed</span></div>
+        <p class="note-price" id="hero-price">—</p>
+        <p class="note-caption">sample price per cookie<br><span>ingredients + time + everything else</span></p>
+        <div class="note-rule"></div>
+        <p class="note-bottom"><span class="note-check" aria-hidden="true">✓</span> Edit the example to match your recipe</p>
+      </div>
+    </section>
+
+    <div class="workspace" id="recipe-editor">
+      <section class="editor-card" aria-labelledby="editor-title">
+        <div class="card-heading">
+          <div>
+            <p class="section-label">Your costing sheet</p>
+            <h2 id="editor-title">Build a recipe cost</h2>
+          </div>
+          <label class="currency-control" for="currency">
+            <span>Currency</span>
+            <select id="currency" data-field="currency" aria-label="Currency">
+              <option value="AUD">AUD $</option><option value="USD">USD $</option><option value="CAD">CAD $</option><option value="NZD">NZD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="recipe-name-field" for="recipe-name">Recipe or product name
+          <input id="recipe-name" data-field="name" type="text" maxlength="80" autocomplete="off" value="Chocolate chunk cookies">
+        </label>
+
+        <div class="ingredients-heading">
+          <div><h3>Ingredients</h3><p>Enter what you paid for a package and how much this recipe uses.</p></div>
+          <span class="column-hint">COST PER RECIPE</span>
+        </div>
+        <div class="ingredient-headings" aria-hidden="true"><span>Ingredient</span><span>Package price</span><span>Package size</span><span>Recipe uses</span><span>Cost</span></div>
+        <div id="ingredients" class="ingredient-list" aria-label="Recipe ingredients"></div>
+        <div class="ingredient-footer">
+          <button class="text-button" id="add-ingredient" type="button"><span aria-hidden="true">＋</span> Add ingredient</button>
+          <span class="subtle" id="ingredient-count">5 ingredients</span>
+        </div>
+        <div id="ingredient-error" class="form-error" role="alert" hidden></div>
+
+        <details class="price-book" id="ingredient-book">
+          <summary><span class="book-summary-icon" aria-hidden="true">▤</span><span><strong>Ingredient price book</strong><small>Reuse package prices across recipes. Stays in this browser.</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="book-content" id="saved-ingredients"><p class="empty-state">Save an ingredient from a row to build your price book.</p></div>
+        </details>
+
+        <div class="section-divider"></div>
+        <div class="section-title-row"><div><p class="section-label">The rest of the batch</p><h3>Time, packaging & overhead</h3></div><span class="section-index">02</span></div>
+        <div class="field-grid field-grid-2">
+          <label for="labor-minutes">Active time <span class="label-note">hands-on minutes</span>
+            <div class="input-with-suffix"><input id="labor-minutes" data-field="laborMinutes" type="number" min="0" step="1" value="45" inputmode="decimal"><span>min</span></div>
+          </label>
+          <label for="hourly-rate">Value your time at
+            <div class="input-with-prefix"><span class="currency-symbol">$</span><input id="hourly-rate" data-field="hourlyRate" type="number" min="0" step="0.5" value="28" inputmode="decimal"></div>
+          </label>
+          <label for="packaging-cost">Packaging per batch
+            <div class="input-with-prefix"><span class="currency-symbol">$</span><input id="packaging-cost" data-field="packagingCost" type="number" min="0" step="0.01" value="1.2" inputmode="decimal"></div>
+          </label>
+          <label for="overhead-cost">Other overhead per batch <span class="label-note">energy, labels, etc.</span>
+            <div class="input-with-prefix"><span class="currency-symbol">$</span><input id="overhead-cost" data-field="overheadCost" type="number" min="0" step="0.01" value="2.5" inputmode="decimal"></div>
+          </label>
+          <label for="waste-pct">Ingredient waste <span class="label-note">optional allowance</span>
+            <div class="input-with-suffix"><input id="waste-pct" data-field="wastePct" type="number" min="0" max="1000" step="1" value="4" inputmode="decimal"><span>%</span></div>
+          </label>
+          <label for="yield-count">Sellable items per batch
+            <div class="input-with-suffix"><input id="yield-count" data-field="yieldCount" type="number" min="0.01" step="1" value="12" inputmode="decimal"><span>items</span></div>
+          </label>
+        </div>
+        <p class="field-help">Count your hands-on time; you do not need to include time when the oven works on its own. Overhead is a simple per-batch amount you choose.</p>
+
+        <div class="section-divider"></div>
+        <div class="section-title-row"><div><p class="section-label">Your price goal</p><h3>Choose a margin, see the price</h3></div><span class="section-index">03</span></div>
+        <div class="field-grid field-grid-2 price-fields">
+          <label for="target-margin">Target gross margin
+            <div class="input-with-suffix"><input id="target-margin" data-field="targetMarginPct" type="number" min="0" max="99.9" step="1" value="40" inputmode="decimal"><span>%</span></div>
+          </label>
+          <label for="fee-pct">Selling fees on price <span class="label-note">optional, e.g. platform fee</span>
+            <div class="input-with-suffix"><input id="fee-pct" data-field="feePct" type="number" min="0" max="99.9" step="0.1" value="2.9" inputmode="decimal"><span>%</span></div>
+          </label>
+          <label for="rounding">Round suggested price up to
+            <select id="rounding" data-field="rounding"><option value="0.01">$0.01</option><option value="0.05">$0.05</option><option value="0.10">$0.10</option><option value="0.25" selected>$0.25</option><option value="0.50">$0.50</option><option value="1">$1.00</option></select>
+          </label>
+          <label for="current-price">Price you charge now <span class="label-note">optional comparison</span>
+            <div class="input-with-prefix"><span class="currency-symbol">$</span><input id="current-price" data-field="currentPrice" type="number" min="0" step="0.01" placeholder="e.g. 5.00" inputmode="decimal"></div>
+          </label>
+        </div>
+        <p class="field-help">There is no one right margin for every bakery. Set the goal that fits your market; the price below is a math result, not a market recommendation.</p>
+
+        <div class="editor-actions">
+          <button id="save-recipe" class="button button-dark" type="button"><span aria-hidden="true">▣</span> Save recipe</button>
+          <button id="reset-example" class="button button-light" type="button">Reset example</button>
+          <span class="autosave-note"><span class="save-dot"></span>Draft saved on this device</span>
+        </div>
+        <details class="recipe-library" id="recipe-library">
+          <summary><span class="library-icon" aria-hidden="true">◷</span><span><strong>Saved recipes</strong><small>Keep your costing sheets ready to update.</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="book-content" id="saved-recipes"><p class="empty-state">No saved recipes yet. Save this recipe to find it here next time.</p></div>
+        </details>
+      </section>
+
+      <aside class="results-column" aria-label="Cost and price results">
+        <section class="result-card" aria-labelledby="result-title">
+          <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+          <div class="result-card-head"><div><p class="section-label">Your numbers</p><h2 id="result-title">Batch breakdown</h2></div><span class="live-pill"><span></span> LIVE</span></div>
+          <div class="cost-summary">
+            <div class="cost-row"><span>Ingredients <small id="waste-caption">includes 4% waste allowance</small></span><strong id="ingredient-total">—</strong></div>
+            <div class="cost-row"><span>Your active time <small id="labor-caption">45 min at $28.00/hr</small></span><strong id="labor-total">—</strong></div>
+            <div class="cost-row"><span>Packaging</span><strong id="packaging-total">—</strong></div>
+            <div class="cost-row"><span>Other overhead</span><strong id="overhead-total">—</strong></div>
+            <div class="cost-row total-row"><span>True cost for this batch</span><strong id="batch-total">—</strong></div>
+          </div>
+          <div class="unit-cost-box"><span>Cost per sellable item <small id="yield-caption">based on 12 items</small></span><strong id="unit-cost">—</strong></div>
+          <div class="price-answer">
+            <div class="answer-label"><span class="answer-spark" aria-hidden="true">✳</span> PRICE TO MEET YOUR GOAL</div>
+            <strong class="answer-price" id="suggested-price">—</strong>
+            <p id="suggestion-caption">Enter your recipe details to calculate a price.</p>
+            <div class="answer-foot"><span>Rounded up to your chosen step</span><span id="rounded-margin">—</span></div>
+          </div>
+          <div class="current-price-result" id="current-price-result" hidden></div>
+          <div class="price-ladder">
+            <div class="ladder-head"><span>Margin goal</span><span>Price</span><span>Profit per item*</span></div>
+            <div id="price-ladder-rows"></div>
+            <p class="ladder-note">* After your entered selling fee and full item cost.</p>
+          </div>
+          <details class="formula-details">
+            <summary>How the price is calculated <span aria-hidden="true">＋</span></summary>
+            <p>Cost per item = full batch cost ÷ sellable items. Price for target margin = cost per item ÷ (1 − margin − selling fee). The result is rounded up so rounding never drops below the goal.</p>
+            <p>Margin is based on selling price after the entered percentage fee. Taxes, delivery and one-off order fees are not included unless you enter them in overhead.</p>
+          </details>
+          <div class="result-actions">
+            <button id="copy-summary" class="button button-dark button-wide" type="button"><span aria-hidden="true">▣</span> Copy costing summary</button>
+            <div class="secondary-actions"><button id="print-recipe" class="button button-light" type="button">Print / PDF</button><button id="download-recipe" class="button button-light" type="button">Download JSON backup</button></div>
+            <label class="import-button" for="import-recipe">Open a recipe backup <input id="import-recipe" type="file" accept="application/json,.json"></label>
+            <p class="privacy-note"><span aria-hidden="true">◉</span> Your recipe and prices stay in this browser. Nothing is uploaded.</p>
+          </div>
+        </section>
+        <section class="tip-card" aria-label="Pricing reminder"><span class="tip-mark" aria-hidden="true">↗</span><p><strong>A helpful starting point, not a promise.</strong><br>Compare your price with what customers will pay, and revisit ingredient prices when they change.</p></section>
+      </aside>
+    </div>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="how-heading"><p class="section-label">Simple, transparent costing</p><h2 id="how-title">From pantry receipt to price tag.</h2><p>Use the package price you paid, then cost only the amount your recipe uses.</p></div>
+      <div class="how-steps">
+        <article><span class="step-number">01</span><h3>Cost each ingredient</h3><p>Enter the pack price and size, then the recipe amount. Weight, volume and count units convert within their own group.</p></article>
+        <article><span class="step-number">02</span><h3>Value the whole batch</h3><p>Add hands-on time, packaging and a per-batch overhead amount. Ingredient waste is an optional percentage.</p></article>
+        <article><span class="step-number">03</span><h3>Set your own margin</h3><p>See cost per item and a rounded-up price after your target margin and selling fee. The formula is visible beside the result.</p></article>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div><p class="section-label">A few useful details</p><h2 id="faq-title">Questions, answered.</h2></div>
+      <div class="faq-list">
+        <details><summary>Can I convert cups to grams?</summary><p>Not automatically. A cup of flour weighs a different amount from a cup of sugar, so a generic conversion could give you a wrong cost. Convert both package and recipe amounts to the same weight or volume unit first.</p></details>
+        <details><summary>What is gross margin?</summary><p>Gross margin is the share of your selling price left after the costs entered here and the percentage fee. It is not the same as markup. For example, a 50% margin needs a price twice the cost when there are no percentage fees.</p></details>
+        <details><summary>Where are my recipes saved?</summary><p>Your working draft, saved recipes and ingredient price book are stored in this browser on this device. They are not sent to a server. Use Download JSON backup if you want to move them or keep a separate copy.</p></details>
+        <details><summary>Does this tell me what customers will pay?</summary><p>No. It shows what a price means against your chosen costs and margin. Check local competitors, your product quality and customer demand before deciding what to charge.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 21.5 16 6l10 15.5H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 19h11M13 14.5h6M16 6v-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2" fill="currentColor"/></svg></span><span>ovenledger<span class="brand-dot">.</span></span></a><p>Free, open-source recipe costing. Your numbers stay yours.</p><div><a href="https://github.com/thisbejim/recipe-cost-calculator" rel="noopener">Source on GitHub</a><span>·</span><button id="clear-local-data" type="button">Clear local data</button></div></footer>
+<div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+</body>
+</html>

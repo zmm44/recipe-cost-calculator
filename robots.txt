@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thisbejim.github.io/recipe-cost-calculator/sitemap.xml

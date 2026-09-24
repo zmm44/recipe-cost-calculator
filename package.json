@@ -1,0 +1,10 @@
+{
+  "name": "recipe-cost-calculator",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A private, browser-based recipe costing and pricing tool for home bakers.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
