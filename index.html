@@ -1,27 +1,29 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <title>Recipe Cost Calculator for Home Bakers | OvenLedger</title>
-  <meta name="description" content="Cost a baking recipe from package prices, then see labor, packaging, overhead, fees and a clear price for your target margin. Free and private in your browser.">
-  <link rel="canonical" href="https://thisbejim.github.io/recipe-cost-calculator/">
+  <title>Free Recipe Cost Calculator for Bakeries | Al Wafra Food Cost Toolkit</title>
+  <meta name="description" content="Free recipe and bakery food cost calculator for ingredient costs, labor, packaging, overhead and target margins. A browser-based tool presented by Al Wafra.">
+  <link rel="canonical" href="https://zmm44.github.io/recipe-cost-calculator/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Recipe Cost Calculator for Home Bakers | OvenLedger">
+  <meta property="og:title" content="Free Recipe Cost Calculator for Bakeries | Al Wafra Food Cost Toolkit">
   <meta property="og:description" content="Know what each batch really costs, then price it with your own margin. Private, free and saved in your browser.">
-  <meta property="og:url" content="https://thisbejim.github.io/recipe-cost-calculator/">
+  <meta property="og:url" content="https://zmm44.github.io/recipe-cost-calculator/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "OvenLedger Recipe Cost Calculator",
+    "name": "Al Wafra Food Cost Toolkit",
     "applicationCategory": "BusinessApplication",
+    "publisher": {"@type": "Organization", "name": "Al Wafra Al Raedah Trading Company", "url": "https://alwafrafoods.com/"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"},
     "operatingSystem": "Any modern web browser",
-    "url": "https://thisbejim.github.io/recipe-cost-calculator/",
-    "description": "A local recipe costing and price calculator for home bakers."
+    "url": "https://zmm44.github.io/recipe-cost-calculator/",
+    "description": "A free browser-based recipe costing and price calculator for bakeries and food businesses."
   }
   </script>
   <link rel="stylesheet" href="./styles.css">
@@ -30,11 +32,11 @@
 <body>
   <a class="skip-link" href="#recipe-editor">Skip to recipe calculator</a>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="OvenLedger home">
+    <a class="brand" href="./" aria-label="Al Wafra Food Cost Toolkit home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none"><path d="M6 21.5 16 6l10 15.5H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 19h11M13 14.5h6M16 6v-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2" fill="currentColor"/></svg>
       </span>
-      <span>ovenledger<span class="brand-dot">.</span></span>
+      <span>Al Wafra<span class="brand-dot">.</span> Tools</span>
     </a>
     <a class="header-link" href="#how-it-works">How it works <span aria-hidden="true">↘</span></a>
   </header>
@@ -42,7 +44,7 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> For home bakers & small-batch makers</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> For bakeries, food businesses & small-batch makers</p>
         <h1 id="page-title">Price your recipe<br><em>with the full cost in view.</em></h1>
         <p class="intro-text">Ingredients are only part of a batch. Add your time, packaging and overhead to see a real cost per item and a price that matches the margin you choose.</p>
         <div class="trust-row" aria-label="Privacy and access">
@@ -209,7 +211,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 21.5 16 6l10 15.5H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 19h11M13 14.5h6M16 6v-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2" fill="currentColor"/></svg></span><span>ovenledger<span class="brand-dot">.</span></span></a><p>Free, open-source recipe costing. Your numbers stay yours.</p><div><a href="https://github.com/thisbejim/recipe-cost-calculator" rel="noopener">Source on GitHub</a><span>·</span><button id="clear-local-data" type="button">Clear local data</button></div></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 21.5 16 6l10 15.5H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 19h11M13 14.5h6M16 6v-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2" fill="currentColor"/></svg></span><span>Al Wafra<span class="brand-dot">.</span> Tools</span></a><p>Free, open-source recipe costing. Your numbers stay yours. Presented by <a href="https://alwafrafoods.com/">Al Wafra Al Raedah Trading Company</a>, a wholesale food ingredient supplier in Jeddah and the Makkah Region, Saudi Arabia.</p><div><a href="https://github.com/zmm44/recipe-cost-calculator" rel="noopener">Source on GitHub</a><span>·</span><a href="https://github.com/thisbejim/recipe-cost-calculator" rel="noopener">Original OvenLedger by thisbejim (MIT)</a><span>·</span><button id="clear-local-data" type="button">Clear local data</button></div></footer>
 <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
 </body>
 </html>
