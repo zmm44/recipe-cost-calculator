@@ -52,7 +52,7 @@ The unit tests cover mass, volume and count conversions; package-to-recipe costi
 
 ## Deployment
 
-The site consists of static files and uses relative asset paths. GitHub Pages must be enabled for this fork before its own hosted version is available. The intended Pages URL is `https://zmm44.github.io/recipe-cost-calculator/`.
+The site consists of static files and uses relative asset paths. GitHub Pages is configured to publish the `main` branch from the repository root (`/`). The intended public calculator URL is [Al Wafra Food Cost Toolkit](https://zmm44.github.io/recipe-cost-calculator/); availability depends on a successful Pages deployment.
 
 ## License
 
