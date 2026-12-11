@@ -1,16 +1,18 @@
-# OvenLedger
+# Al Wafra Food Cost Toolkit
 
-**Use it here: https://thisbejim.github.io/recipe-cost-calculator/**
+A free, open-source recipe and bakery food cost calculator presented by [Al Wafra Al Raedah Trading Company](https://alwafrafoods.com/), a B2B wholesale food ingredient supplier in Jeddah and the Makkah Region, Saudi Arabia.
 
-A free recipe cost calculator for home bakers. Work out the full cost of a batch, cost per item, and a rounded price for the gross margin you choose.
+This project is an adaptation of [OvenLedger by thisbejim](https://github.com/thisbejim/recipe-cost-calculator), distributed under the original MIT license. The calculator retains the upstream calculation engine and browser-based workflow. The original live demo is available at [OvenLedger](https://thisbejim.github.io/recipe-cost-calculator/).
+
+A free recipe cost calculator for bakeries and small food businesses. Work out the full cost of a batch, cost per item, and a rounded price for the gross margin you choose.
 
 ## What it does
 
-OvenLedger turns package prices into recipe ingredient costs, then adds hands-on labor, packaging, overhead and percentage selling fees. It shows the complete batch breakdown, cost per sellable item, prices at several margin targets, and the price needed to meet your own goal.
+The calculator turns package prices into recipe ingredient costs, then adds hands-on labor, packaging, overhead and percentage selling fees. It shows the complete batch breakdown, cost per sellable item, prices at several margin targets, and the price needed to meet your own goal.
 
 ## Why it exists
 
-Home bakers and cottage food sellers search for recipe and cake pricing calculators, but repeated costing often ends up in spreadsheets or one-off calculators. OvenLedger keeps a reusable ingredient price book and recipe library in the browser, so package prices can be reused and recipes can be updated without re-entering every line. Public calculator results and community discussions show this is an established task; they do not provide reliable search-volume figures.
+Home bakers and cottage food sellers search for recipe and cake pricing calculators, but repeated costing often ends up in spreadsheets or one-off calculators. The calculator keeps a reusable ingredient price book and recipe library in the browser, so package prices can be reused and recipes can be updated without re-entering every line. Public calculator results and community discussions show this is an established task; they do not provide reliable search-volume figures.
 
 ## Privacy
 
@@ -50,8 +52,12 @@ The unit tests cover mass, volume and count conversions; package-to-recipe costi
 
 ## Deployment
 
-A GitHub Actions workflow publishes the repository root to GitHub Pages on pushes to `main`. The site uses relative asset paths and a project-page canonical URL.
+The site consists of static files and uses relative asset paths. GitHub Pages must be enabled for this fork before its own hosted version is available. The intended Pages URL is `https://zmm44.github.io/recipe-cost-calculator/`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Original copyright (c) 2026 thisbejim is retained.
+
+## About Al Wafra
+
+Al Wafra supplies wholesale wheat flour, sugar, edible oils, shortening, milk powder and bakery ingredients to bakeries, restaurants and food manufacturers. The calculator uses prices you enter, not live supplier prices or a commercial quotation. Visit the [official company website](https://alwafrafoods.com/) for company information.
