@@ -365,7 +365,7 @@ function update() {
   setText('#suggestion-caption', ready ? 'per item at ' + formatPercent(targetMargin) + ' margin after ' + formatPercent(feePct) + ' fees' : 'Finish the highlighted fields to calculate a price.');
   setText('#rounded-margin', ready ? formatPercent(result.marginAtRoundedPrice) + ' margin' : '—');
   setText('#hero-price', roundedPrice === null ? '—' : money(roundedPrice));
-  document.title = title ? 'Recipe Cost Calculator for Home Bakers | OvenLedger' : document.title;
+  document.title = title ? 'Free Recipe Cost Calculator for Bakeries | Al Wafra Food Cost Toolkit' : document.title;
 
   const current = $('#current-price-result');
   const currentPrice = numberFromForm('#current-price');
@@ -416,7 +416,7 @@ function renderPrintSheet(data, result, ready, targetPrice, roundedPrice) {
   const sheet = $('#print-sheet'); sheet.replaceChildren();
   const title = document.createElement('h1'); title.textContent = data.name || 'Recipe costing'; sheet.append(title);
   const meta = document.createElement('p'); meta.className = 'print-meta';
-  meta.textContent = 'OvenLedger · Recipe cost sheet · ' + new Date().toLocaleDateString() + ' · Currency: ' + data.currency;
+  meta.textContent = 'Al Wafra Food Cost Toolkit · Recipe cost sheet · ' + new Date().toLocaleDateString() + ' · Currency: ' + data.currency;
   sheet.append(meta);
   const table = document.createElement('table'); table.className = 'print-ingredients';
   const head = document.createElement('thead');
@@ -468,7 +468,7 @@ function recipeSummary() {
   if (!ready) return 'Finish each ingredient, batch yield and margin before copying a complete costing summary.';
   const currency = data.currency;
   return [
-    (data.name || 'Recipe') + ' — OvenLedger costing',
+    (data.name || 'Recipe') + ' — Al Wafra Food Cost Toolkit',
     'Ingredients (including ' + formatPercent(result.wastePct) + ' waste): ' + money(result.ingredientTotal, currency),
     'Active labor: ' + money(result.laborTotal, currency),
     'Packaging: ' + money(result.packagingTotal, currency),
